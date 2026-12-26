@@ -220,7 +220,7 @@ class NamespaceBuilder:
     def from_yaml(cls, config_path: str | Path) -> NamespaceBuilder:
         """Load a :class:`NamespaceSpec` from *config_path* and return a builder."""
         path = Path(config_path)
-        with path.open() as f:
+        with path.open(encoding="utf-8") as f:
             data = yaml.safe_load(f)
         data = cls._expand_validator_refs(data)
         spec = NamespaceSpec.model_validate(data)
@@ -250,7 +250,7 @@ class NamespaceBuilder:
         data = self.spec.model_dump()
         if not data.get("validators"):
             data.pop("validators", None)
-        with Path(path).open("w") as f:
+        with Path(path).open("w", encoding="utf-8", newline="\n") as f:
             yaml.dump(
                 data,
                 f,
